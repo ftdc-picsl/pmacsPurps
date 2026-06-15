@@ -57,3 +57,11 @@ dotstoflash="greedy -d 3 -threads 4 \
 echo ${dotstoflash}
 ${dotstoflash}
 
+
+
+flashtodits="greedy -d 3 -threads 4 \
+    -rf ${t2w_reslice} \
+    -rm ${t2w_reslice_dots} ${outdir}/${flash_reorient_dots} \
+    -r  ${t2w_reslice_to_reorient} ${flash_affine},-1 ${flash_warp},-64 "
+echo ${dotstoflash}
+${dotstoflash}

@@ -2,7 +2,7 @@
 
 bidsBase=/project/ftdc_pipeline/pmc_exvivo/oriented/bids/
 purplerepo=/project/ftdc_pipeline/purple_code/purple-mri_20250919/
-scriptsdir=/project/ftdc_pipeline/ftdc-picsl/pmacsPurps-v0.2.1/bin/
+scriptsdir=/project/ftdc_pipeline/ftdc-picsl/pmacsPurps-v0.3.0/bin/
 outdir=${bidsBase}/derivatives/greedy_flash_to_t2/
 logdir=${outdir}logs/
 if [[ $# -lt 1 ]] ; then
@@ -67,7 +67,7 @@ for x in `cat $filelist `; do
     echo "" 
 
     # check for the t2w-reslice dots image
-    reslice_dots_i=$(echo $reslice_i | sed "s/acq-300um_rec-reorient_T2w/rec-reslice_space-T2w_cortexdots_final/")
+    reslice_dots_i=$(echo $i | sed "s/acq-300um_rec-reorient_T2w/rec-reslice_space-T2w_cortexdots_final/")
     reslice_dots=`ls ${bidsBase}/${reslice_dots_i} 2> /dev/null`
     if [[ ! -f $reslice_dots ]] ; then
         echo "no file named ${bidsBase}/${reslice_dots_i} ...skipping"
@@ -93,7 +93,7 @@ for x in `cat $filelist `; do
     done 
 
     # check for the flash-reorient dots image
-    flash_dots_i=$(echo $reslice_i | sed 's/acq-300um_rec-reorient_T2w/rec-reorient_space-FLASH_cortexdots_final/')
+    flash_dots_i=$(echo $i | sed 's/acq-300um_rec-reorient_T2w/rec-reorient_space-FLASH_cortexdots_final/')
     flash_dots=`ls ${outdir}/${flash_dots_i} 2> /dev/null`
     if [[ -f $flash_dots ]] ; then
         echo "file ${flash_dots} exists ...skipping"
@@ -107,7 +107,7 @@ for x in `cat $filelist `; do
     cmd="${scriptsdir}/reslice_dots_to_flashreorient.sh ${reorient} ${reslice} ${reslice_mat} ${reslice_dots} ${flash} ${outdir} ${flash_dots_i} ${scriptsdir}"
     echo $cmd 
     # $cmd
-    bsub -N -J ${filestem}_reslice_dots_to_flashreorient -o ${logdir}/${filestem}_reslice_dots_to_flashreorient_%J.txt -n 4 -M 32GB $cmd
+    bsub -N -J ${filestem}_reslice_dots_to_flashreorient -o ${logdir}/${filestem}_reslice_dots_to_flashreorient_%J.txt -n 4 -M 48GB $cmd
 
 done
 

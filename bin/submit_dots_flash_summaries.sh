@@ -2,7 +2,7 @@
 
 bidsBase=/project/ftdc_pipeline/pmc_exvivo/oriented/bids/
 purplerepo=/project/ftdc_pipeline/purple_code/purple-mri_20250919/
-scriptsdir=/project/ftdc_pipeline/ftdc-picsl/pmacsPurps-v0.2.1/bin/
+scriptsdir=/project/ftdc_pipeline/ftdc-picsl/pmacsPurps-v0.3.0/bin/
 outdir=${bidsBase}/derivatives/beta_FLASH_T2w/
 
 if [[ $# -lt 1 ]] ; then

@@ -3,7 +3,7 @@
 bidsBase=/project/ftdc_pipeline/pmc_exvivo/oriented/bids/
 purpleBase=/project/ftdc_pipeline/pmc_exvivo/oriented/purple_v1.4.2/exvivo_t2w/
 qcBase=/project/ftdc_pipeline/pmc_exvivo/oriented/qc/
-scriptsDir=/project/ftdc_pipeline/ftdc-picsl/pmacsPurps-v0.2.1/bin/
+scriptsDir=/project/ftdc_pipeline/ftdc-picsl/pmacsPurps-v0.3.0/bin/
 if [[ $# -lt 1 ]] ; then 
     echo "./submit_createPurpleQCpngs.sh <file_list> "
     echo " <file_list>  can be text file or csv with first column image file names relative to ${bidsBase}"
