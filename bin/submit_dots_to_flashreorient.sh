@@ -56,7 +56,7 @@ for x in `cat $filelist `; do
     echo "" 
 
     # check for the t2w-reslice to t2w-reorient mat 
-    reslice_mat_i=$(echo $reslice_i | sed 's/\.nii\.gz/\.mat/')
+    reslice_mat_i=$(echo $i | sed "s/acq-300um_rec-reorient_T2w.nii.gz/acq-300um_rec-reslice_T2w.mat/")
     reslice_mat=`ls ${bidsBase}/${reslice_mat_i} 2> /dev/null`
     if [[ ! -f $reslice_mat ]] ; then
         echo "no file named ${bidsBase}/${reslice_mat_i} ...skipping"
@@ -67,7 +67,7 @@ for x in `cat $filelist `; do
     echo "" 
 
     # check for the t2w-reslice dots image
-    reslice_dots_i=$(echo $reslice_i | sed "s/acq-300um_rec-${reslice_bidschunk}_T2w/rec-reslice_space-T2w_cortexdots_final/")
+    reslice_dots_i=$(echo $reslice_i | sed "s/acq-300um_rec-reorient_T2w/rec-reslice_space-T2w_cortexdots_final/")
     reslice_dots=`ls ${bidsBase}/${reslice_dots_i} 2> /dev/null`
     if [[ ! -f $reslice_dots ]] ; then
         echo "no file named ${bidsBase}/${reslice_dots_i} ...skipping"
@@ -93,7 +93,7 @@ for x in `cat $filelist `; do
     done 
 
     # check for the flash-reorient dots image
-    flash_dots_i=$(echo $reslice_i | sed "s/acq-300um_rec-${reslice_bidschunk}_T2w/rec-reorient_space-FLASH_cortexdots_final/")
+    flash_dots_i=$(echo $reslice_i | sed 's/acq-300um_rec-reorient_T2w/rec-reorient_space-FLASH_cortexdots_final/')
     flash_dots=`ls ${outdir}/${flash_dots_i} 2> /dev/null`
     if [[ -f $flash_dots ]] ; then
         echo "file ${flash_dots} exists ...skipping"
@@ -104,7 +104,7 @@ for x in `cat $filelist `; do
     echo "" 
 
 
-    cmd="${scriptsdir}/reslice_dots_to_flashreorient.sh ${reorient} ${reslice} ${reslice_mat} ${reslice_dots} ${flash} ${outdir}/${flash_dots_i} ${scriptsdir}"
+    cmd="${scriptsdir}/reslice_dots_to_flashreorient.sh ${reorient} ${reslice} ${reslice_mat} ${reslice_dots} ${flash} ${outdir} ${flash_dots_i} ${scriptsdir}"
     echo $cmd 
     # $cmd
     bsub -N -J ${filestem}_reslice_dots_to_flashreorient -o ${logdir}/${filestem}_reslice_dots_to_flashreorient_%J.txt -n 4 -M 32GB $cmd
