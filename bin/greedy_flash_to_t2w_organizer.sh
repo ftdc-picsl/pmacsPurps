@@ -65,11 +65,11 @@ else
     echo "no affine kind of like ${flash_affine_i} , exiting"
     exit 1
 fi
+
 flash_to_t2_cmd="greedy -d 3 -threads 4 \
     -rf ${t2w_reorient} \
-    -ri NN \
     -rm ${flash_reorient} ${outdir}/${flash_in_t2w_filename} \
-    -r  ${flash_warp} ${flash_affine} "
+    -r  ${flash_warp},64 ${flash_affine} "
 echo ${flash_to_t2_cmd}
 ${flash_to_t2_cmd}
 
