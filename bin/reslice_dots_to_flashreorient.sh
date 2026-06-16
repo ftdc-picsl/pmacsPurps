@@ -53,15 +53,14 @@ dotstoflash="greedy -d 3 -threads 4 \
     -rf ${flash_reorient} \
     -ri NN \
     -rm ${t2w_reslice_dots} ${outdir}/${flash_reorient_dots} \
-    -r  ${flash_warp},64 ${flash_affine} ${t2w_reslice_to_reorient},-1"
+    -r  ${flash_affine},-1 ${flash_warp},-64 ${t2w_reslice_to_reorient},-1"
 echo ${dotstoflash}
 ${dotstoflash}
 
-
-
-flashtodits="greedy -d 3 -threads 4 \
+flash_reslice_i=$(echo $flash_reorient_dots | sed "s/rec-reorient_space-FLASH_cortexdots_final/rec-reslice_space-T2w_FLASH/")
+flashtodots="greedy -d 3 -threads 4 \
     -rf ${t2w_reslice} \
-    -rm ${t2w_reslice_dots} ${outdir}/${flash_reorient_dots} \
-    -r  ${t2w_reslice_to_reorient} ${flash_affine},-1 ${flash_warp},-64 "
-echo ${dotstoflash}
-${dotstoflash}
+    -rm ${flash_reorient} ${outdir}/${flash_reslice_i} \
+    -r  ${t2w_reslice_to_reorient} ${flash_warp},64 ${flash_affine} "
+echo ${flashtodots}
+${flashtodots}
