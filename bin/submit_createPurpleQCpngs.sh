@@ -1,7 +1,7 @@
 #!/bin/bash
 
 bidsBase=/project/ftdc_pipeline/pmc_exvivo/oriented/bids/
-purpleBase=/project/ftdc_pipeline/pmc_exvivo/oriented/purple_v1.4.2/exvivo_t2w/
+purpleBase=/project/ftdc_pipeline/pmc_exvivo/oriented/purple_v1.4.5/exvivo_t2w/
 qcBase=/project/ftdc_pipeline/pmc_exvivo/oriented/qc/
 scriptsDir=/project/ftdc_pipeline/ftdc-picsl/pmacsPurps-v0.3.0/bin/
 if [[ $# -lt 1 ]] ; then 

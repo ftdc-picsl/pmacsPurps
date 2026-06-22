@@ -1,7 +1,7 @@
 #!/bin/bash
 
 bidsBase=/project/ftdc_pipeline/pmc_exvivo/oriented/automated_reorient_ACPC/bids/
-segvrsn=v1.4.2
+segvrsn=v1.4.5
 purplemodel="exvivo_t2w"
 outBase=/project/ftdc_pipeline/pmc_exvivo/oriented/purple_${segvrsn}/${purplemodel}/
 
