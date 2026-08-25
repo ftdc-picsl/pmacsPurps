@@ -44,9 +44,20 @@ fi
 dirpart=$(dirname "$filename")
 filepart=$(basename "$filename")
 filestem=$(echo $filepart | sed 's/\.nii\.gz//' )
+flashcheck=$(echo $filestem | grep FLASH )
+t2wcheck=$(echo $filestem | grep T2w)
+flash_or_t2w=""
+if [[ $flashcheck != "" ]]; then
+    flash_or_t2w="FLASH"
+elif [[ $t2wcheck != "" ]] ; then
+    flash_or_t2w="T2w"
+else 
+    echo "don't have FLASH.nii.gz or T2w.nii.gz, this probably won't work...exiting"
+    exit 1
+fi
 
 # create output directory name
-outdirpart=$(echo $dirpart | sed 's/anat//')
+outdirpart=$(echo $dirpart | sed 's/anat//' )
 outdir=${purpleProcBase}${outdirpart}
 
 # pulkit's naming isn't bids but the software is cool so we roll with it
@@ -77,8 +88,9 @@ fi
 
 # setting up output directory structure
 freedir=$dirpart
-freedir=$(echo $dirpart | cut -d '/' -f1-2 | sed 's/\//_/')
-outDir=${outBase}/${freedir}/
+freedir=$(echo $dirpart | cut -d '/' -f1-2 | sed 's/\//_/g' )
+freedir=${freedir}_${flash_or_t2w}
+outDir=${outBase}/${freedir}
 
 if [[ ! -d ${outDir} ]]; then 
     echo "making outDir $outDir"
@@ -95,15 +107,24 @@ if [[ ! -d ${purplesegdir} ]]; then
     mkdir ${purplesegdir}
 fi
 
-if [[ $hemi == "L" ]]; then 
-    cp ${reorient} ${reorientdir}
-    cp ${purpsegname} ${purplesegdir}
-    hemi=lh
+
+
+cmd="cp ${reorient} ${reorientdir}/${freedir}.nii.gz"
+echo "copying for pipeline..."
+echo "$cmd"
+$cmd
+cmd="cp ${purpsegname} ${purplesegdir}/${freedir}.nii.gz"
+echo "copying for pipeline..."
+echo "$cmd"
+$cmd
+
+if [[ $hemi == "L" ]] ; then 
+hemi=lh
 else 
-    cp ${reorient} ${reorientdir}
-    cp ${purpsegname} ${purplesegdir}
-    hemi=rh
+hemi=rh
 fi
+
+
 
 # load modules
 # then set up rest of paths and dependencies 
@@ -147,3 +168,13 @@ cmd="bash run_surface_pipeline.sh ${freepath} ${outDir} ${reorientdir} ${purples
 echo "beginning surface processing ...." 
 echo $cmd
 $cmd
+
+# clean up
+#for tmpdir in decimated_mesh  files_prepared_for_pipeline  freesurfer_high_res_mesh  fsaverage  purpleseg  reorient; do
+#    echo "removing purple_freesurfer tmpdir ${outDir}/${tmpdir} ..." 
+#    rm -rf ${outDir}/${tmpdir}
+#done
+#echo "unnesting ${outDir}/${filestem}"
+#mv ${outDir}/${filestem}/* ${outDir}/
+#rmdir ${outDir}/${filestem}/
+echo "finished"
