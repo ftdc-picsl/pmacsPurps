@@ -27,7 +27,6 @@ fi
 
 num_jobs=$(wc -l < ${filelist})
 
-GPU=1
 export filelist INPUT_BASE OUTPUT_BASE bindir config CONTAINER_VERSION CONTRAST tmpdir
 
 # Submit an array job 
@@ -70,5 +69,23 @@ cp ${reorient} ${tmpdir}/${re0000rient}
 cmd="${bindir}/setupPurplemri.sh ${tmpdir} ${OUTPUT} ${HEMI} ${config}"
 echo $cmd
 $cmd
+
+if [[ -f ${tmpdir}/${re0000rient} ]] ; then
+    rm ${tmpdir}/${re0000rient}
+fi
+# anat 
+if [[ -d ${tmpdir} ]] ; then
+    rmdir ${tmpdir}
+fi
+# ses
+tmpdir=$(dirname $tmpdir)
+if [[ -d ${tmpdir} ]] ; then
+    rmdir ${tmpdir}
+fi
+# sub
+tmpdir=$(dirname $tmpdir)
+if [[ -d ${tmpdir} ]] ; then
+    rmdir ${tmpdir}
+fi
 
 EOF

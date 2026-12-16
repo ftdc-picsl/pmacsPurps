@@ -9,7 +9,7 @@ set -euo pipefail
 # fi
 module load apptainer/1.5.3
 
-RUNTIME=singularity
+RUNTIME=apptainer
 
 INPUT=$1
 OUTPUT=$2
@@ -18,8 +18,8 @@ config=$4
 source $config
 # LICENSE=/absolute/path/license.txt
 SIF=${REPO_DIRECTORY}/containers/purple_mri_${CONTAINER_VERSION}.sif
-GPU=1
-
+GPU=0
+numThreads=4
 test -s "$SIF"
 test -d "$INPUT"
 # test -s "$LICENSE"
@@ -27,17 +27,21 @@ test -d "$INPUT"
 
 chmod -R 774 ${OUTPUT}
 
+# Hard-coded for the ftdc-gpu01 cluster
+export APPTAINERENV_CUDA_VISIBLE_DEVICES=0
+export APPTAINERENV_ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=${numThreads}
+export APPTAINERENV_OMP_NUM_THREADS=${numThreads}
+
 # sha256sum "$SIF" > "${OUTPUT}"/sif.sha256 
 
 
-"$RUNTIME" exec --cleanenv --nv --pwd /output \
+"$RUNTIME" run --containall --cleanenv --nv --pwd /output \
   --bind "$INPUT:/input:ro" --bind "$OUTPUT:/output:rw" \
-  --env "CUDA_VISIBLE_DEVICES=$GPU" \
   --env PYTHONUNBUFFERED=1 --env PYTHONDONTWRITEBYTECODE=1 \
   --env EXVIVO_TIMING_DIR=/output/timings \
   "$SIF" /bin/bash /src/commands_nnunet_inference.sh \
   exvivo_dl \
-  --contrast "$CONTRAST" --hemi "$HEMI" --threads 8 \
+  --contrast "$CONTRAST" --hemi "$HEMI" --threads ${numThreads} \
   --input-dir /input --dl-dir /output/dl \
   2>&1 | tee "$OUTPUT/run.log"
 
