@@ -62,7 +62,7 @@ if [[ ! -d $OUTPUT ]]; then
     mkdir -p $OUTPUT
 fi
 re0000rient=$(echo $filepart | sed 's/.nii.gz$/_0000.nii.gz/')
-tmpdir=${tmpdir}${outdirpart}
+tmpdir=${tmpdir}/${CONTRAST}/${outdirpart}
 if [[ ! -d $tmpdir ]]; then 
     mkdir -p $tmpdir
 fi
